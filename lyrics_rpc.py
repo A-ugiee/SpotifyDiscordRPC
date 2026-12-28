@@ -28,9 +28,9 @@ from winrt.windows.media.control import (
     GlobalSystemMediaTransportControlsSessionPlaybackStatus as PlaybackStatus,
 )
 
-# Set this to your own application ID before publishing a release, so people who
-# download it need no setup. It is a public identifier, not a secret.
-DEFAULT_CLIENT_ID = ""
+# The Discord application the presence appears under. A public identifier, not a secret.
+# discord_client_id in config.json overrides it.
+DEFAULT_CLIENT_ID = "1561296916506218556"
 
 FROZEN = getattr(sys, "frozen", False)  # True inside the built .exe
 CONFIG_PATH = Path(sys.executable if FROZEN else __file__).with_name("config.json")
@@ -312,20 +312,6 @@ def load_config():
         sys.exit(f"Can't read {CONFIG_PATH}: {error}")
 
 
-def ask_client_id(config):
-    """First run without an application ID: ask for one and save it."""
-    print("First-time setup: this needs a Discord application ID.")
-    print("  1. Open https://discord.com/developers/applications")
-    print("  2. Click New Application. Its name shows as \"Listening to <name>\"")
-    print("  3. Copy the Application ID from the General Information page")
-    while not (client_id := input("Paste the Application ID here: ").strip()).isdigit():
-        print("That should be a long number.")
-    config["discord_client_id"] = client_id
-    CONFIG_PATH.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved to {CONFIG_PATH}")
-    return client_id
-
-
 def main():
     parser = argparse.ArgumentParser(description="Spotify lyrics as Discord Rich Presence")
     parser.add_argument("--dry-run", action="store_true", help="print instead of using Discord")
@@ -335,8 +321,6 @@ def main():
 
     config = load_config()
     client_id = str(config["discord_client_id"]).strip() or DEFAULT_CLIENT_ID
-    if not args.dry_run and not client_id:
-        client_id = ask_client_id(config)
 
     pool = ThreadPoolExecutor(max_workers=2)
     lyrics = Lookup(pool, "Lyrics", fetch_lyrics, [])

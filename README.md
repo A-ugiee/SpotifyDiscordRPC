@@ -7,7 +7,7 @@ Windows 10/11 only. Needs the Spotify and Discord desktop apps. No Spotify login
 ## Use it
 
 1. Download `SpotifyLyricsRPC.exe` from the [Releases page](https://github.com/A-ugiee/SpotifyRPC/releases) and put it in its own folder.
-2. Run it. If it asks for a Discord application ID, follow the steps it prints.
+2. Run it. There's nothing to set up.
 3. Play something in Spotify. Keep the window open; closing it stops the app.
 
 The app isn't code-signed, so Windows SmartScreen may warn about an unknown publisher.
@@ -25,6 +25,8 @@ Optional. Put a `config.json` next to the app:
   "show_album_art": true
 }
 ```
+
+Leave `discord_client_id` empty to use the built-in one, or set your own [application ID](https://discord.com/developers/applications) to change the name after "Listening to".
 
 Raise `lyrics_offset_seconds` if lyrics appear late, lower it if they appear early.
 
