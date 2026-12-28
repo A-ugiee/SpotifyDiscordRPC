@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Spotify Lyrics RPC
+config.json
+.buildenv/
+*.spec
