@@ -305,6 +305,11 @@ def build_activity(track, position, lines, cover, config):
 
 def load_config():
     if not CONFIG_PATH.exists():
+        try:
+            CONFIG_PATH.write_text(json.dumps(DEFAULTS, indent=2) + "\n", encoding="utf-8")
+            log(f"Created {CONFIG_PATH}. Edit it to change settings, then restart.")
+        except OSError as error:  # e.g. a read-only folder; the defaults still work
+            log(f"Couldn't create {CONFIG_PATH}: {error}")
         return dict(DEFAULTS)
     try:
         return {**DEFAULTS, **json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))}
